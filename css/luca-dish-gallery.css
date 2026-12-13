@@ -1,0 +1,161 @@
+/* Luca food-gallery cards and on-demand full-image viewer. */
+.home-helmets [data-helmet-item]:not(.luca-dish-ready) {
+  visibility: hidden;
+}
+
+.home-helmets [data-helmet-item].luca-dish-ready {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  clip-path: none !important;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #17231d;
+  cursor: zoom-in;
+  isolation: isolate;
+  transition: transform 650ms cubic-bezier(.2,.7,.2,1), box-shadow 650ms ease;
+}
+
+.home-helmets .helmet-grid-frame-w {
+  display: none !important;
+}
+
+.home-helmets [data-helmet-item].luca-dish-ready::after {
+  content: "View dish";
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(247, 240, 226, .32);
+  border-radius: 999px;
+  color: #f7f0e2;
+  background: rgba(13, 21, 17, .78);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .92;
+  transition: background 250ms ease, color 250ms ease, transform 250ms ease;
+  pointer-events: none;
+}
+
+.home-helmets [data-helmet-item].luca-dish-ready:hover,
+.home-helmets [data-helmet-item].luca-dish-ready:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .22);
+}
+
+.home-helmets [data-helmet-item].luca-dish-ready:hover::after,
+.home-helmets [data-helmet-item].luca-dish-ready:focus-visible::after {
+  color: #0d1511;
+  background: #c1a06a;
+  transform: translateY(-2px);
+}
+
+.home-helmets .luca-dish-thumb {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.001);
+  transition: transform 800ms cubic-bezier(.2,.7,.2,1);
+}
+
+.home-helmets [data-helmet-item].luca-dish-ready:hover .luca-dish-thumb,
+.home-helmets [data-helmet-item].luca-dish-ready:focus-visible .luca-dish-thumb {
+  transform: scale(1.055);
+}
+
+.home-helmets [data-helmet-item].luca-dish-ready:focus-visible {
+  outline: 3px solid #c1a06a;
+  outline-offset: 4px;
+}
+
+.luca-dish-dialog {
+  position: fixed;
+  width: min(94vw, 1100px);
+  max-width: none;
+  max-height: 92dvh;
+  padding: 54px 18px 18px;
+  border: 1px solid rgba(247, 240, 226, .18);
+  border-radius: 18px;
+  color: #f7f0e2;
+  background: #0d1511;
+  box-shadow: 0 26px 90px rgba(0, 0, 0, .55);
+  overflow: hidden;
+}
+
+.luca-dish-dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.luca-dish-dialog::backdrop {
+  background: rgba(4, 8, 6, .88);
+  backdrop-filter: blur(7px);
+}
+
+.luca-dish-dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(92dvh - 92px);
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.luca-dish-dialog .luca-dish-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid rgba(247, 240, 226, .28);
+  border-radius: 999px;
+  color: #f7f0e2;
+  background: #24352c;
+  font: inherit;
+  cursor: pointer;
+}
+
+.luca-dish-dialog .luca-dish-close:hover,
+.luca-dish-dialog .luca-dish-close:focus-visible {
+  color: #0d1511;
+  background: #c1a06a;
+}
+
+.luca-dish-dialog .luca-dish-count {
+  position: absolute;
+  top: 24px;
+  left: 20px;
+  margin: 0;
+  color: #a9a18f;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 479px) {
+  .home-helmets [data-helmet-item].luca-dish-ready { border-radius: 12px; }
+  .luca-dish-dialog { width: 96vw; padding: 56px 10px 10px; border-radius: 12px; }
+  .luca-dish-dialog img { max-height: calc(92dvh - 84px); }
+  .luca-dish-dialog .luca-dish-count { left: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-helmets [data-helmet-item].luca-dish-ready,
+  .home-helmets .luca-dish-thumb,
+  .home-helmets [data-helmet-item].luca-dish-ready::after { transition-duration: .01ms; }
+}
