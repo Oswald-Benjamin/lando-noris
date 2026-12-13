@@ -1,0 +1,22 @@
+/* Luca palette overlay — keeps the existing animation/layout system intact. */
+:root {
+  --color--dark-green: #17231d;
+  --color--white: #f7f0e2;
+  --color--black: #0d1511;
+  --color--lime-off: #cf8060;
+  --color--lime: #c1a06a;
+  --color--green-off-white-1: #efe6d2;
+  --color--lime-zero: #c1a06a00;
+  --color--green-off-white-2: #a9a18f;
+  --color--dark-green-tint-2: #596054;
+  --color--grey-on-track: #a9a18f;
+  --color--dark-green-tint-1: #24352c;
+  --color--grey-1: #efe6d2;
+  --color--green-light: #efe6d2;
+  --color--cream: #f7f0e2;
+  --color--grey-2: #a9a18f;
+  --color--orange: #b65e43;
+}
+
+::selection { color: #0d1511; background: #c1a06a; }
+:focus-visible { outline-color: #c1a06a; }
