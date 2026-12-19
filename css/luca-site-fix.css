@@ -1,0 +1,173 @@
+/* Luca-specific repair layer over the Lando-derived layout. */
+.luca-no-racing { display: none !important; }
+
+.luca-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 104px;
+  min-height: 46px;
+  color: #17231d;
+  font: 800 25px/1.1 Georgia, 'Times New Roman', serif;
+  letter-spacing: .16em;
+  text-decoration: none;
+}
+.luca-brand-mark-small { min-width: 0; min-height: 0; font-size: 19px; }
+
+.home-hero.luca-hero-stage { isolation: isolate; }
+.home-hero .luca-hero-portrait {
+  position: absolute;
+  z-index: 0;
+  inset: 5% 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+.home-hero .luca-hero-portrait img {
+  display: block;
+  width: auto;
+  height: min(92%, 820px);
+  max-width: min(78vw, 760px);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: saturate(.92) contrast(1.02);
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+}
+.home-hero.luca-hero-stage > :not(.luca-hero-portrait):not(.luca-hero-copy) { position: relative; z-index: 1; }
+.luca-hero-copy {
+  position: absolute !important;
+  z-index: 3 !important;
+  left: clamp(24px, 7vw, 110px);
+  bottom: clamp(70px, 14vh, 150px);
+  width: min(31vw, 390px);
+  color: #17231d;
+  pointer-events: auto;
+}
+.luca-hero-copy .luca-hero-kicker { margin: 0 0 .9rem; font-size: .72rem; font-weight: 700; letter-spacing: .17em; }
+.luca-hero-copy h1 { max-width: 10ch; margin: 0 0 1rem; font: 500 clamp(2.4rem, 4.5vw, 4.6rem)/.98 Georgia, 'Times New Roman', serif; letter-spacing: -.035em; }
+.luca-hero-copy > p:not(.luca-hero-kicker) { max-width: 29ch; margin: 0 0 1.3rem; font-size: 1rem; line-height: 1.45; }
+.luca-hero-copy a { display: inline-flex; gap: .65rem; align-items: center; padding: .85rem 1rem; border-radius: 999px; background: #17231d; color: #f7f0e2; font-size: .82rem; font-weight: 700; text-decoration: none; }
+.page-ln4-pos .luca-brand-mark { display: none !important; }
+.home-hero .home-hero-next-race-w { color: #17231d; }
+.home-hero .home-hero-next-race-w .text-eyebrow { color: #17231d; }
+.home-hero .home-hero-next-race-row.is-2 .base-helmet-rive-w,
+.home-hero .home-hero-next-race-outline { display: none !important; }
+.home-hero .home-hero-next-race-row.is-2 { justify-content: center; }
+.home-hero .home-hero-next-race-row.is-2 .eyebrow-w { padding: .55rem .85rem; border-radius: 999px; background: rgba(247,240,226,.8); }
+.home-hero .home-hero-tablet-text-w img { display: none !important; }
+.home-hero .home-hero-tablet-text-w::after {
+  content: 'LUCA'; display: block; color: #17231d;
+  font: 800 clamp(2.4rem, 8vw, 7rem)/.9 Georgia, 'Times New Roman', serif;
+  letter-spacing: .16em; text-align: center;
+}
+canvas.gl, .gl-canvas, .gl-background, .gl-wrap { display: none !important; }
+
+.luca-values-marquee {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  overflow: hidden;
+  background: #17231d;
+  color: #f7f0e2;
+}
+.luca-values-track { display: flex; width: max-content; animation: luca-ticker 34s linear infinite; }
+.luca-values-track span { display: block; padding: 1.3rem 2rem; white-space: nowrap; font: 700 clamp(1rem,2vw,1.6rem)/1.2 Georgia,serif; letter-spacing: .1em; }
+.luca-values-track i { padding: 0 1.2rem; color: #c1a06a; font-style: normal; }
+@keyframes luca-ticker { to { transform: translateX(-50%); } }
+
+.luca-table-feature img { object-fit: cover; }
+.luca-values-copy { max-width: 36rem; margin: 1.5rem auto 0; text-align: center; }
+.luca-photo-card { overflow: hidden; }
+.luca-photo-card .luca-social-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 640px) {
+  .home-hero .luca-hero-portrait { inset: 12% 0 0; }
+  .home-hero .luca-hero-portrait img { height: 82%; max-width: 92vw; }
+  .luca-hero-copy { left: 5%; right: 5%; bottom: 8%; width: auto; padding: 1rem; border-radius: 14px; color: #f7f0e2; background: rgba(13,21,17,.82); backdrop-filter: blur(10px); }
+  .luca-hero-copy h1 { max-width: 14ch; font-size: clamp(1.8rem, 7vw, 2.5rem); }
+  .luca-hero-copy > p:not(.luca-hero-kicker) { font-size: .9rem; margin-bottom: .8rem; }
+  .luca-hero-copy .luca-hero-kicker { margin-bottom: .5rem; }
+  .luca-brand-mark { min-width: 72px; min-height: 38px; font-size: 19px; }
+  .luca-values-track { animation-duration: 42s; }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .luca-values-track { animation: none; }
+  .home-hero .luca-hero-portrait img { filter: none; }
+}
+
+/* Readability pass: keep Luca’s forest, cream and copper palette, add contrast. */
+.luca-readable-panel {
+  color: #f7f0e2 !important;
+  background: rgba(13, 21, 17, .88);
+  border: 1px solid rgba(193, 160, 106, .48);
+  border-radius: 12px;
+  padding: .75rem 1rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.luca-hero-copy { text-shadow: none; }
+.luca-hero-copy .luca-hero-kicker { color: #c1a06a; }
+.home-hero .home-hero-next-race-row.is-2 .eyebrow-w { color: #17231d; background: #f7f0e2; }
+.home-hero .home-hero-next-race-row.is-2 .text-eyebrow { color: #17231d !important; }
+.luca-values-copy { color: #f7f0e2; }
+.luca-table-feature { color: #17231d; }
+.luca-table-feature .text-body-reg-mona,
+.luca-table-feature .text-impact-reg-mona,
+.luca-table-feature .text-impact-reg-brier,
+.luca-table-feature .text-eyebrow { color: #17231d !important; }
+.is-horizontal-track .text-body-reg-mona,
+.is-horizontal-track .text-impact-reg-mona,
+.is-horizontal-track .text-impact-reg-brier,
+.is-otot-home .text-body-reg-mona,
+.is-otot-home .text-impact-reg-mona,
+.is-otot-home .text-impact-reg-brier,
+.is-otot-end .text-body-reg-mona,
+.is-otot-end .text-impact-reg-mona,
+.is-otot-end .text-impact-reg-brier {
+  color: #f7f0e2 !important;
+  text-shadow: 0 2px 12px rgba(13,21,17,.95), 0 1px 3px rgba(13,21,17,.9);
+}
+.is-horizontal-track .text-eyebrow,
+.is-otot-home .text-eyebrow,
+.is-otot-end .text-eyebrow { color: #e5bd7d !important; text-shadow: 0 2px 8px rgba(13,21,17,.95); }
+.is-callout-socials .text-body-reg-mona,
+.is-callout-socials .text-impact-reg-mona,
+.is-callout-socials .text-impact-reg-brier { color: #17231d !important; }
+.is-footer, .is-footer a, .is-footer p, .is-footer h1, .is-footer h2,
+.is-footer .text-body-reg-mona, .is-footer .text-eyebrow { color: #f7f0e2 !important; }
+.is-footer a { text-decoration-thickness: .08em; text-underline-offset: .2em; }
+:where(a,button,[role="button"]):focus-visible { outline: 3px solid #c1a06a !important; outline-offset: 4px; }
+.luca-hero-copy a:hover, .luca-hero-copy a:focus-visible { background: #c1a06a; color: #0d1511; }
+
+/* Responsive layout: keep the pinned story and swipe galleries interactive. */
+@media (max-width: 640px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .c.is-lando-exe { padding-inline: clamp(18px, 5vw, 28px); }
+  .c.is-callout { padding: 5rem clamp(18px, 5vw, 28px) 4rem; }
+  .c.is-footer { padding: 3.5rem max(18px, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+  .luca-hero-copy { bottom: max(6%, env(safe-area-inset-bottom)); }
+  .luca-hero-copy a { min-height: 44px; }
+  .luca-brand-mark { min-height: 44px; }
+  .is-horizontal-track { overflow: clip; }
+  .is-otot-home { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .is-otot-home:focus-within { scroll-behavior: smooth; }
+  .is-callout-socials [data-social-callout="wrap"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .luca-photo-card { min-width: 0; }
+  .luca-readable-panel { max-width: min(90vw, 34rem); padding: .65rem .8rem; }
+  .luca-values-track span { padding-inline: 1rem; }
+}
+@media (min-width: 641px) and (max-width: 991px) {
+  .c.is-lando-exe { padding-inline: clamp(28px, 6vw, 72px); }
+  .c.is-callout { padding: 7rem clamp(28px, 6vw, 72px) 5rem; }
+  .luca-hero-copy { width: min(40vw, 360px); }
+  .home-hero .luca-hero-portrait img { max-width: min(68vw, 680px); }
+}
