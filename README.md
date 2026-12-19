@@ -1,38 +1,42 @@
-# Lando Norris — Local Mirror
+# Luca — Afro-Latin Speakeasy · Accra
 
-A fully self-hosted mirror of [landonorris.com](https://landonorris.com), running the original Webflow + OFF+BRAND JS, Rive 3D animations, and a Three.js / WebGL helmet hero — all from local assets.
+A hospitality website for Luca, an Afro-Latin speakeasy, lounge and kitchen in Accra. The experience pairs restaurant storytelling and venue photography with a responsive dish gallery, brand styling and motion-led interactions.
 
-## Run
+## Run locally
 
 ```bash
 npm install
 npm run dev
-# open http://localhost:5173
+# Open http://localhost:5173
 ```
 
-## What's bundled
+The development server is provided by `sirv` and serves the project from its root directory.
 
-| Path | Origin | Purpose |
-|---|---|---|
-| `index.html` | `landonorris.com/` | Original Webflow output, asset URLs rewritten to local paths |
-| `css/` | Webflow CDN | Webflow-generated stylesheets |
-| `js/lando.gold-v3.js` | `lando.itsoffbrand.io` | Main OFF+BRAND bundle (Rive + WebGL + Lenis + GSAP) |
-| `js/transitions-rive-isolate.js` | OFF+BRAND CDN | Rive WASM runtime |
-| `js/lando-offbrand.*.js` | Webflow CDN | Webpack chunks (tram.js etc.) |
-| `rive/` | OFF+BRAND CDN | All 8 `.riv` files (signature, btn-ui, circuits, reef, phrases, ln4, mob-landscape, page-transition) |
-| `gl/` | OFF+BRAND CDN | WebGL assets — KTX2/WebP textures (head, helmet, glass), GLB models, HDRI envmaps, MSDF fonts, Basis & Draco transcoders |
+## Project structure
 
-Images, fonts, and `rive.wasm` still load from their public CDNs (`cdn.prod.website-files.com`, `unpkg.com`).
+| Path | Purpose |
+|---|---|
+| `index.html` | Main Luca landing page and page metadata |
+| `assets/luca-media/` | Venue, food, drinks and atmosphere photography |
+| `assets/luca-dishes/` | Dish-gallery images and gallery manifest |
+| `css/luca-brand-theme.css` | Luca brand colours and visual theme |
+| `css/luca-dish-gallery.css` | Responsive dish-gallery styling |
+| `css/luca-site-fix.css` | Responsive layout and interaction refinements |
+| `js/luca-dish-gallery.js` | Dish-gallery behaviour |
+| `js/luca-site-fix.js` | Luca page enhancements and fixes |
+| `tests/` | Node.js tests for Luca-specific page behaviour |
+| `rive/`, `gl/`, `css/`, `js/` | Animation, rendering and supporting site assets |
 
-## Patches applied to the original JS
+Some supporting fonts, images and runtime resources are served from their configured public CDNs. The site also uses local assets; check the browser network panel when diagnosing a missing image or animation.
 
-- `https://lando.itsoffbrand.io/rive/` → `/rive/`
-- `https://assets.itsoffbrand.io/lando/rive/` → `/rive/`
-- `https://lando.itsoffbrand.io/gl/` → `/gl/`
-- Preloader auto-dismiss bumped from 1000ms → 3500ms so the lime "LOAD NORRIS" overlay is actually visible
-- Click-to-dismiss wired on the "Load Norris" pill
+## Checks
 
-## Notes
+Run the Luca-specific regression tests with:
 
-- Original integrity (SRI) hashes were stripped from the `<link>` tags since we modified some JS files.
-- Klaviyo, iubenda, and analytics scripts are present in the source but commented out (matching the live site's state).
+```bash
+node --test tests/*.test.mjs
+```
+
+## Deployment
+
+The site is hosted on Vercel. Production deployments are managed through the project's configured Vercel application.
