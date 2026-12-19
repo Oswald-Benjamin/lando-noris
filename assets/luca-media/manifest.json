@@ -1,0 +1,185 @@
+[
+  {
+    "source": "IMG_6545.jpg",
+    "file": "/assets/luca-media/hero-portrait.webp",
+    "alt": "A guest enjoying a music-led evening at Luca",
+    "source_dimensions": [
+      4000,
+      6000
+    ],
+    "output_dimensions": [
+      1600,
+      2400
+    ],
+    "bytes": 561696
+  },
+  {
+    "source": "IMG_6545.jpg",
+    "file": "/assets/luca-media/hero-portrait-mobile.webp",
+    "alt": "A guest enjoying a music-led evening at Luca",
+    "source_dimensions": [
+      4000,
+      6000
+    ],
+    "output_dimensions": [
+      900,
+      1350
+    ],
+    "bytes": 137730,
+    "breakpoint": "mobile"
+  },
+  {
+    "source": "IMG_6525.jpg",
+    "file": "/assets/luca-media/lounge-atmosphere.webp",
+    "alt": "Luca lounge glowing in warm red light",
+    "source_dimensions": [
+      6000,
+      4000
+    ],
+    "output_dimensions": [
+      1800,
+      1200
+    ],
+    "bytes": 256572
+  },
+  {
+    "source": "IMG_6569.jpg",
+    "file": "/assets/luca-media/bar-interior.webp",
+    "alt": "The Luca bar at night",
+    "source_dimensions": [
+      6000,
+      4000
+    ],
+    "output_dimensions": [
+      1800,
+      1200
+    ],
+    "bytes": 208150
+  },
+  {
+    "source": "IMG_6570.jpg",
+    "file": "/assets/luca-media/bar-interior-detail.webp",
+    "alt": "A warm view across Luca after dark",
+    "source_dimensions": [
+      6000,
+      4000
+    ],
+    "output_dimensions": [
+      1600,
+      1067
+    ],
+    "bytes": 146064
+  },
+  {
+    "source": "IMG_6409.jpg",
+    "file": "/assets/luca-media/grill-story.webp",
+    "alt": "Food cooking over the grill at Luca",
+    "source_dimensions": [
+      4000,
+      5000
+    ],
+    "output_dimensions": [
+      1400,
+      1750
+    ],
+    "bytes": 226466
+  },
+  {
+    "source": "IMG_6481.jpg",
+    "file": "/assets/luca-media/cocktail-pour.webp",
+    "alt": "A Luca bartender pouring a cocktail",
+    "source_dimensions": [
+      4000,
+      6000
+    ],
+    "output_dimensions": [
+      1400,
+      2100
+    ],
+    "bytes": 292454
+  },
+  {
+    "source": "IMG_6492.jpg",
+    "file": "/assets/luca-media/signature-cocktails.webp",
+    "alt": "Two colorful cocktails at Luca",
+    "source_dimensions": [
+      4000,
+      6000
+    ],
+    "output_dimensions": [
+      1400,
+      2100
+    ],
+    "bytes": 224142
+  },
+  {
+    "source": "IMG_6576.jpg",
+    "file": "/assets/luca-media/dj-after-dark.webp",
+    "alt": "DJ playing at Luca after dark",
+    "source_dimensions": [
+      4000,
+      6000
+    ],
+    "output_dimensions": [
+      1400,
+      2100
+    ],
+    "bytes": 382406
+  },
+  {
+    "source": "IMG_6615.jpg",
+    "file": "/assets/luca-media/gathering-wide.webp",
+    "alt": "Guests gathered around a table at Luca",
+    "source_dimensions": [
+      6000,
+      4000
+    ],
+    "output_dimensions": [
+      1800,
+      1200
+    ],
+    "bytes": 300234
+  },
+  {
+    "source": "IMG_6532.jpg",
+    "file": "/assets/luca-media/celebration-toast.webp",
+    "alt": "Friends sharing a lively evening at Luca",
+    "source_dimensions": [
+      6000,
+      4000
+    ],
+    "output_dimensions": [
+      1800,
+      1200
+    ],
+    "bytes": 358052
+  },
+  {
+    "source": "IMG_6448.jpg",
+    "file": "/assets/luca-media/chef-at-work.webp",
+    "alt": "A Luca chef working in the kitchen",
+    "source_dimensions": [
+      4000,
+      6000
+    ],
+    "output_dimensions": [
+      1400,
+      2100
+    ],
+    "bytes": 257942
+  },
+  {
+    "source": "IMG_6529.jpg",
+    "file": "/assets/luca-media/guest-portrait-alt.webp",
+    "alt": "A guest smiling at Luca",
+    "source_dimensions": [
+      4000,
+      6000
+    ],
+    "output_dimensions": [
+      1400,
+      2100
+    ],
+    "bytes": 369272
+  }
+]
